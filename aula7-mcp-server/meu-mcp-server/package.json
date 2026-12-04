@@ -1,0 +1,24 @@
+{
+  "name": "meu-mcp-server",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "MCP server da app agrícola: sugere projetos IoT para a lavra (semana 4 da especialização em IA da PdA).",
+  "scripts": {
+    "start": "node server.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "atacar": "node ataques/atacar.mjs",
+    "inspector": "npx @modelcontextprotocol/inspector node server.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.4.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.4.0"
+  }
+}
