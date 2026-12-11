@@ -83,7 +83,7 @@ ImageRef   = { src, alt, width, height }
 | PUT    | `/me/favorites/:nftId` | `204` (idempotente)           |
 | DELETE | `/me/favorites/:nftId` | `204` (idempotente)           |
 
-## Carrinho ⏳
+## Carrinho ✅
 
 | Método | Path                  | Requisição                       | Resposta                                            |
 | ------ | --------------------- | -------------------------------- | --------------------------------------------------- |
@@ -94,9 +94,11 @@ ImageRef   = { src, alt, width, height }
 | PUT    | `/cart/coupon`        | `{ code }`                       | `200 Cart` · `422 COUPON_INVALID \| COUPON_EXPIRED` |
 | DELETE | `/cart/coupon`        | —                                | `200 Cart`                                          |
 
-Visitante: header `X-Guest-Cart` com o token devolvido na primeira mutação.
+Visitante: header `X-Guest-Cart` com um UUID gerado pelo cliente e guardado no `localStorage`. O header vai em toda chamada feita sem sessão, inclusive o login, que mescla o carrinho do visitante no carrinho do colecionador e apaga o do visitante. Sem o header, uma mutação responde `422 VALIDATION_FAILED`.
 
-## Cotação ⏳
+`PATCH` com quantidade acima do limite (estoque ou `maxPerOrder`) responde `409 AVAILABILITY_CONFLICT`. Cada linha traz `purchaseLimit`, o máximo que o colecionador pode comprar agora.
+
+## Cotação ✅
 
 `POST /quotes` com `{}` (usa o carrinho atual) responde `200 Quote`:
 
