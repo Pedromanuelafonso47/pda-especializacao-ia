@@ -31,6 +31,12 @@ export class MockControl {
   async open(path = '/', scenario = 'default') {
     const separator = path.includes('?') ? '&' : '?'
     await this.page.goto(`${path}${separator}scenario=${scenario}`)
+    // The reset runs once the mock server boots, which can be after the load event.
+    // Wait until it is persisted, or the next navigation may drop it.
+    await this.page.waitForFunction(
+      (id) => JSON.parse(localStorage.getItem('nft-mock:db') ?? '{}').scenarioId === id,
+      scenario,
+    )
   }
 
   async updateNft(nftId: string, editions: Array<EditionPatch>) {
