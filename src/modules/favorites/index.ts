@@ -3,7 +3,6 @@
  *
  * Owns the collector's favorite NFTs: query, add, remove. The toggle is the
  * optimistic-update reference (snapshot → rollback on error → invalidate).
- *
- * Scaffold status: interface reserved; implemented in the favorites slice.
  */
-export {}
+export { favoritesKeys, favoritesQueryOptions } from './queries'
+export { FavoriteButton } from './features/favorite-button'

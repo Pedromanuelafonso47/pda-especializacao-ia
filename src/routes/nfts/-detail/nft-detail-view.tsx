@@ -1,5 +1,6 @@
 import { getRouteApi, Link } from '@tanstack/react-router'
 import type { NftDetail } from '@/modules/catalog'
+import { FavoriteButton } from '@/modules/favorites'
 import { EthAmount } from '@/shared/kernel'
 import { cn } from '@/shared/lib/utils'
 
@@ -38,6 +39,8 @@ export function NftDetailView({ nft }: { nft: NftDetail }) {
         </header>
 
         <p className="leading-relaxed text-muted-foreground">{nft.description}</p>
+
+        <FavoriteButton nft={nft} />
 
         <section aria-labelledby="editions-title" className="flex flex-col gap-4">
           <h2 id="editions-title" className="text-xl font-semibold">
