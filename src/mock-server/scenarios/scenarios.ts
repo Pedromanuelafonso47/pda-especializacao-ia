@@ -100,6 +100,37 @@ export const SCENARIOS: ReadonlyArray<Scenario> = [
     sessionTtlMs: 4_000,
   },
   {
+    id: 'favorites-unavailable',
+    label: 'Favorites unavailable',
+    description: 'Changing favorites always fails with 503: optimistic updates must roll back.',
+    seed: DEFAULT_SEED,
+    latency: realistic,
+    faults: [
+      {
+        id: 'favorites-put',
+        path: '/me/favorites/:nftId',
+        method: 'PUT',
+        effect: {
+          kind: 'http-error',
+          status: 503,
+          code: 'TRANSIENT',
+          message: 'Favorites are temporarily unavailable',
+        },
+      },
+      {
+        id: 'favorites-delete',
+        path: '/me/favorites/:nftId',
+        method: 'DELETE',
+        effect: {
+          kind: 'http-error',
+          status: 503,
+          code: 'TRANSIENT',
+          message: 'Favorites are temporarily unavailable',
+        },
+      },
+    ],
+  },
+  {
     id: 'flaky-catalog',
     label: 'Flaky catalog',
     description:

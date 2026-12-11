@@ -4,6 +4,7 @@ import type { StorageAdapter } from './db/storage'
 import { createNetworkConditions, createRoute } from './network/network'
 import { createRealtimeHub, type RealtimeHub } from './realtime/hub'
 import { catalogHandlers } from './resources/catalog/handlers'
+import { favoritesHandlers } from './resources/favorites/handlers'
 import { findSession, identityHandlers } from './resources/identity/handlers'
 
 /**
@@ -38,6 +39,7 @@ export function createMockRuntime({ storage }: { storage: StorageAdapter }) {
       ...controlHandlers(runtime),
       ...identityHandlers(runtime),
       ...catalogHandlers(runtime),
+      ...favoritesHandlers(runtime),
       hub.handler,
     ],
   }

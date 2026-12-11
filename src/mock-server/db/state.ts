@@ -42,7 +42,7 @@ export type UserRecord = {
 export type SessionRecord = { token: string; userId: string; expiresAt: string }
 
 /** Bumped when the stored shape changes: older persisted state is discarded. */
-export const MOCK_SCHEMA_VERSION = 2
+export const MOCK_SCHEMA_VERSION = 3
 
 export type MockState = {
   schemaVersion: typeof MOCK_SCHEMA_VERSION
@@ -52,6 +52,8 @@ export type MockState = {
   users: Record<string, UserRecord>
   /** Password hashes, kept apart from user records so they never reach a response. */
   credentials: Record<string, { salt: string; hash: string }>
+  /** NFT ids per collector, most recently added first. */
+  favorites: Record<string, Array<string>>
   sessions: Record<string, SessionRecord>
   /** How many times each scenario fault fired (persisted so refresh keeps determinism). */
   faultUses: Record<string, number>

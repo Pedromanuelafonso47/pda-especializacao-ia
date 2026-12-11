@@ -17,6 +17,9 @@ export const apiPaths = {
   nfts: '/nfts',
   nftHighlights: '/nfts/highlights',
   nft: '/nfts/:nftId',
+  // favorites
+  favorites: '/me/favorites',
+  favorite: '/me/favorites/:nftId',
 } as const
 
 export type ApiPath = (typeof apiPaths)[keyof typeof apiPaths]
