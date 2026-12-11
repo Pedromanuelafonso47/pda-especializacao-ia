@@ -4,7 +4,7 @@ const { URLS } = require('./urls.cjs')
 module.exports = {
   ci: {
     collect: {
-      startServerCommand: 'pnpm preview',
+      startServerCommand: 'vite preview --port 4173 --strictPort',
       startServerReadyPattern: 'Local',
       url: URLS,
       numberOfRuns: 3,

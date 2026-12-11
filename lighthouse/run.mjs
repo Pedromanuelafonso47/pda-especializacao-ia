@@ -33,7 +33,13 @@ function run(command, args, env = {}) {
   const result = spawnSync(command, args, {
     cwd: ROOT,
     stdio: 'inherit',
-    env: { ...process.env, ...env },
+    // Windows starts .cmd shims only through a shell.
+    shell: true,
+    env: {
+      ...process.env,
+      PATH: `${path.join(ROOT, 'node_modules', '.bin')}${path.delimiter}${process.env.PATH ?? ''}`,
+      ...env,
+    },
   })
   if (result.status !== 0) throw new Error(`${command} ${args.join(' ')} failed`)
 }
@@ -43,8 +49,8 @@ function collect(profile) {
   rmSync(path.join(REPORTS, profile), { recursive: true, force: true })
   // Pin the browser to Playwright's Chromium so runs are reproducible across machines.
   const env = { CHROME_PATH: chromium.executablePath() }
-  run('pnpm', ['exec', 'lhci', 'collect', `--config=${config}`], env)
-  run('pnpm', ['exec', 'lhci', 'upload', `--config=${config}`], env)
+  run('lhci', ['collect', `--config=${config}`], env)
+  run('lhci', ['upload', `--config=${config}`], env)
 }
 
 function summarize(profile) {
