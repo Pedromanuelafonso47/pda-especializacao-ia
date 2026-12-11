@@ -1,5 +1,7 @@
 import type { QueryClient } from '@tanstack/react-query'
+import { cartRealtimeHandlers } from '@/modules/cart'
 import { catalogRealtimeHandlers } from '@/modules/catalog'
+import { pricingRealtimeHandlers } from '@/modules/pricing'
 import { createRealtimeClient } from '@/shared/realtime'
 import { env } from './env'
 
@@ -8,7 +10,7 @@ export function createAppRealtimeClient(queryClient: QueryClient) {
   return createRealtimeClient({
     url: env.realtimeUrl,
     queryClient,
-    handlers: [...catalogRealtimeHandlers],
+    handlers: [...catalogRealtimeHandlers, ...cartRealtimeHandlers, ...pricingRealtimeHandlers],
     onDrop: import.meta.env.DEV
       ? (reason, payload) => console.debug(`[realtime] dropped (${reason})`, payload)
       : undefined,

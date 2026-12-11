@@ -2,6 +2,7 @@ import { RouterProvider } from '@tanstack/react-router'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { identityKeys, readAccessToken, writeAccessToken } from '@/modules/identity'
+import { guestCartHeaders } from '@/modules/cart'
 import { configureHttp } from '@/shared/http'
 import { env } from './env'
 import { AppProviders } from './providers'
@@ -17,6 +18,7 @@ export function renderApp(container: HTMLElement) {
   configureHttp({
     origin: env.apiOrigin,
     getAccessToken: readAccessToken,
+    getExtraHeaders: guestCartHeaders,
     onSessionExpired: () => {
       // Drop every private cache entry and the token, then send the collector
       // to login with enough context to resume where they were.

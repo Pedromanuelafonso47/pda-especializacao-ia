@@ -1,10 +1,20 @@
 /**
  * Bounded context: Cart (Carrinho).
  *
- * Owns cart lines (NFT + edition + quantity), availability limits, the coupon
- * code, the guest cart and its server-side merge on sign-in. Reacts to
- * `nft.updated` by refreshing the cart and announcing the change.
- *
- * Scaffold status: interface reserved; implemented in the cart slice.
+ * Owns cart lines (NFT + edition + quantity), purchase limits, the coupon
+ * code, the visitor's cart identifier and its merge on sign-in. Refreshes the
+ * cart when an NFT changes (nft.updated).
  */
-export {}
+export { cartKeys, cartQueryOptions } from './queries'
+export {
+  useAddToCart,
+  useApplyCoupon,
+  useCart,
+  useCartOwner,
+  useRemoveCartLine,
+  useRemoveCoupon,
+  useSetCartQuantity,
+} from './mutations'
+export { guestCartHeaders, readGuestCartToken } from './guest-token'
+export { cartRealtimeHandlers } from './realtime'
+export { AddToCartButton } from './features/add-to-cart-button'

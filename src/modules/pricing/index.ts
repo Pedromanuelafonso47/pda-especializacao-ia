@@ -2,9 +2,9 @@
  * Bounded context: Pricing (Cotação).
  *
  * Owns the Quote returned by the API (subtotal, discount, network fee, total,
- * issues) and QuoteDiff: what changed between the accepted quote and a fresh
- * one, which forces the collector to confirm again.
- *
- * Scaffold status: interface reserved; implemented in the pricing slice.
+ * issues). A quote is keyed by the cart it prices and is dropped on nft.updated.
  */
-export {}
+export { quoteFingerprint, quoteKeys, quoteQueryOptions } from './queries'
+export { createQuote } from './api'
+export { pricingRealtimeHandlers } from './realtime'
+export { QuoteSummary } from './features/quote-summary'

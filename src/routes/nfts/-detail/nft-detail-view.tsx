@@ -1,5 +1,6 @@
 import { getRouteApi, Link } from '@tanstack/react-router'
 import type { NftDetail } from '@/modules/catalog'
+import { AddToCartButton } from '@/modules/cart'
 import { FavoriteButton } from '@/modules/favorites'
 import { EthAmount } from '@/shared/kernel'
 import { cn } from '@/shared/lib/utils'
@@ -40,6 +41,7 @@ export function NftDetailView({ nft }: { nft: NftDetail }) {
 
         <p className="leading-relaxed text-muted-foreground">{nft.description}</p>
 
+        <AddToCartButton nft={nft} />
         <FavoriteButton nft={nft} />
 
         <section aria-labelledby="editions-title" className="flex flex-col gap-4">
