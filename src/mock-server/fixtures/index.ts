@@ -1,6 +1,7 @@
 import { MOCK_SCHEMA_VERSION, type MockState } from '../db/state'
 import type { Scenario } from '../scenarios/scenarios'
 import { generateCreators, generateNfts } from './catalog'
+import { SEED_CREDENTIALS, SEED_USERS } from './identity'
 
 /** Builds the full, known state of a scenario. Pure: same scenario → same state. */
 export function buildInitialState(scenario: Scenario): MockState {
@@ -9,7 +10,13 @@ export function buildInitialState(scenario: Scenario): MockState {
     scenarioId: scenario.id,
     creators: generateCreators(),
     nfts: generateNfts(scenario.seed),
-    users: {},
+    users: Object.fromEntries(
+      SEED_USERS.map((user) => [
+        user.id,
+        { id: user.id, name: user.name, email: user.email, avatar: null },
+      ]),
+    ),
+    credentials: { ...SEED_CREDENTIALS },
     sessions: {},
     faultUses: {},
     eventSeq: 0,

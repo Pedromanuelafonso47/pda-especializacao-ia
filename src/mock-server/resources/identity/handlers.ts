@@ -1,8 +1,23 @@
+import { HttpResponse } from 'msw'
 import { apiPaths } from '@/contracts/http'
-import { sessionResponseSchema } from '@/contracts/identity'
+import {
+  authResponseSchema,
+  loginRequestSchema,
+  sessionResponseSchema,
+  signupRequestSchema,
+} from '@/contracts/identity'
 import type { MockState } from '../../db/state'
 import type { MockRuntime } from '../../runtime'
-import { apiError, contractJson } from '../../network/responses'
+import { apiError, contractJson, toFieldErrors } from '../../network/responses'
+import {
+  addUser,
+  createSession,
+  DEFAULT_SESSION_TTL_MS,
+  findUserByEmail,
+  hashPassword,
+  revokeSession,
+  verifyPassword,
+} from './service'
 
 export function bearerToken(request: Request): string | null {
   const header = request.headers.get('Authorization')
@@ -19,8 +34,12 @@ export function findSession(state: MockState, token: string | null, now = Date.n
   return user ? { status: 'active' as const, session, user } : { status: 'missing' as const }
 }
 
-/** Scaffold: session lookup only. Sign-up, login and logout land with the identity slice. */
+const newId = (prefix: string) => `${prefix}_${crypto.randomUUID().slice(0, 8)}`
+const newToken = () => crypto.randomUUID()
+
 export function identityHandlers({ db, route }: MockRuntime) {
+  const ttl = () => db.scenario.sessionTtlMs ?? DEFAULT_SESSION_TTL_MS
+
   return [
     route('GET', apiPaths.session, ({ request }) => {
       const result = db.read((state) => findSession(state, bearerToken(request)))
@@ -30,6 +49,78 @@ export function identityHandlers({ db, route }: MockRuntime) {
       return contractJson(sessionResponseSchema, {
         session: { user: result.user, expiresAt: result.session.expiresAt },
       })
+    }),
+
+    route('POST', apiPaths.signup, async ({ request }) => {
+      const parsed = signupRequestSchema.safeParse(await request.json().catch(() => null))
+      if (!parsed.success)
+        return apiError(
+          422,
+          'VALIDATION_FAILED',
+          'Check the highlighted fields',
+          toFieldErrors(parsed.error),
+        )
+      const { name, email, password } = parsed.data
+
+      if (db.read((state) => findUserByEmail(state, email)))
+        return apiError(409, 'EMAIL_TAKEN', 'This email is already registered', {
+          email: ['Email already registered'],
+        })
+
+      const credential = await hashPassword(password)
+      const token = newToken()
+      const created = db.write((draft) => {
+        // Checked again inside the write: a concurrent sign-up may have taken the email.
+        if (findUserByEmail(draft, email)) return null
+        const user = addUser(draft, { id: newId('usr'), name, email, credential })
+        const session = createSession(draft, user.id, { now: Date.now(), ttlMs: ttl(), token })
+        return { session, user }
+      })
+      if (!created)
+        return apiError(409, 'EMAIL_TAKEN', 'This email is already registered', {
+          email: ['Email already registered'],
+        })
+
+      return contractJson(
+        authResponseSchema,
+        {
+          session: { user: created.user, expiresAt: created.session.expiresAt },
+          accessToken: token,
+        },
+        { status: 201 },
+      )
+    }),
+
+    route('POST', apiPaths.login, async ({ request }) => {
+      const parsed = loginRequestSchema.safeParse(await request.json().catch(() => null))
+      if (!parsed.success)
+        return apiError(
+          422,
+          'VALIDATION_FAILED',
+          'Check the highlighted fields',
+          toFieldErrors(parsed.error),
+        )
+      const { email, password } = parsed.data
+
+      const user = db.read((state) => findUserByEmail(state, email))
+      const credential = user ? db.read((state) => state.credentials[user.id]) : undefined
+      const valid = credential ? await verifyPassword(password, credential) : false
+      if (!user || !valid) return apiError(401, 'UNAUTHENTICATED', 'Invalid email or password')
+
+      const token = newToken()
+      const session = db.write((draft) =>
+        createSession(draft, user.id, { now: Date.now(), ttlMs: ttl(), token }),
+      )
+      return contractJson(authResponseSchema, {
+        session: { user, expiresAt: session.expiresAt },
+        accessToken: token,
+      })
+    }),
+
+    route('POST', apiPaths.logout, ({ request }) => {
+      const token = bearerToken(request)
+      if (token) db.write((draft) => revokeSession(draft, token))
+      return new HttpResponse(null, { status: 204 })
     }),
   ]
 }

@@ -31,6 +31,8 @@ export type Scenario = {
   /** Applies to GET /nfts (list) only when set: used by out-of-order. */
   listLatency?: LatencyProfile
   faults: Array<FaultRule>
+  /** Lifetime of sessions created while this scenario runs. Default: 8 hours. */
+  sessionTtlMs?: number
   prepare?: (state: MockState) => void
 }
 
@@ -87,6 +89,15 @@ export const SCENARIOS: ReadonlyArray<Scenario> = [
     latency: realistic,
     listLatency: { kind: 'alternating', slowMs: 1_500, fastMs: 150 },
     faults: [],
+  },
+  {
+    id: 'session-expired',
+    label: 'Session expires quickly',
+    description: 'Sessions last 4 seconds: expiry during navigation and checkout is reproducible.',
+    seed: DEFAULT_SEED,
+    latency: realistic,
+    faults: [],
+    sessionTtlMs: 4_000,
   },
   {
     id: 'flaky-catalog',
