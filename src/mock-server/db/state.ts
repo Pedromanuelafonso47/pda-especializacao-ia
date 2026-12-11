@@ -37,12 +37,14 @@ export type UserRecord = {
   name: string
   email: string
   avatar: ImageRef | null
+  /** Short profile text; absent on records created before it existed. */
+  bio?: string
 }
 
 export type SessionRecord = { token: string; userId: string; expiresAt: string }
 
 /** Bumped when the stored shape changes: older persisted state is discarded. */
-export const MOCK_SCHEMA_VERSION = 6
+export const MOCK_SCHEMA_VERSION = 7
 
 /** The receipt is a snapshot: later catalog changes never alter it. */
 export type ReceiptRecord = {

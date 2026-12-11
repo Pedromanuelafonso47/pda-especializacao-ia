@@ -5,6 +5,7 @@ import { createNetworkConditions, createRoute } from './network/network'
 import { createRealtimeHub, type RealtimeHub } from './realtime/hub'
 import { catalogHandlers } from './resources/catalog/handlers'
 import { cartHandlers } from './resources/cart/handlers'
+import { collectorHandlers } from './resources/collector/handlers'
 import { favoritesHandlers } from './resources/favorites/handlers'
 import { pricingHandlers } from './resources/pricing/handlers'
 import { walletsHandlers } from './resources/wallets/handlers'
@@ -48,6 +49,7 @@ export function createMockRuntime({ storage }: { storage: StorageAdapter }) {
       ...pricingHandlers(runtime),
       ...walletsHandlers(runtime),
       ...ordersHandlers(runtime),
+      ...collectorHandlers(runtime),
       hub.handler,
     ],
   }

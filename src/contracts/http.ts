@@ -33,6 +33,10 @@ export const apiPaths = {
   // orders
   orders: '/orders',
   order: '/orders/:orderId',
+  // profile
+  profile: '/me/profile',
+  avatar: '/me/avatar',
+  password: '/me/password',
 } as const
 
 export type ApiPath = (typeof apiPaths)[keyof typeof apiPaths]
