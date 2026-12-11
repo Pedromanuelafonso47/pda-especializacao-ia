@@ -128,14 +128,16 @@ Regras:
 - O pedido nasce `pending`. Depois do prazo da liquidação simulada (lida ao consultar o pedido), vira `confirmed` (recibo, estoque reduzido, itens comprados saem do carrinho) ou `rejected` (carrinho intacto). Estados terminais não mudam mais.
 - Eventos: `order.updated` a cada mudança de estado.
 
-## Perfil ⏳
+## Perfil ✅
 
-| Método | Path           | Requisição                         | Resposta              |
-| ------ | -------------- | ---------------------------------- | --------------------- |
-| GET    | `/me/profile`  | —                                  | `200 Profile`         |
-| PATCH  | `/me/profile`  | `{ name?, bio?, … }`               | `200 Profile` · `422` |
-| PUT    | `/me/avatar`   | `{ dataUrl }` (imagem ≤ 1 MB)      | `200 Profile` · `422` |
-| PUT    | `/me/password` | `{ currentPassword, newPassword }` | `204` · `422`         |
+| Método | Path           | Requisição                         | Resposta                                                         |
+| ------ | -------------- | ---------------------------------- | ---------------------------------------------------------------- |
+| GET    | `/me/profile`  | —                                  | `200 Profile`                                                    |
+| PATCH  | `/me/profile`  | `{ name?, bio? }`                  | `200 Profile` · `422`                                            |
+| PUT    | `/me/avatar`   | `{ dataUrl }` (imagem ≤ 1 MB)      | `200 Profile` · `422` (tipo não aceito ou tamanho acima de 1 MB) |
+| PUT    | `/me/password` | `{ currentPassword, newPassword }` | `204` · `422` (senha atual incorreta, ou nova igual à atual)     |
+
+`Profile = { name, email, bio, avatar: ImageRef | null }`. O e-mail não muda pelo perfil. Nome e avatar aparecem também na sessão (cabeçalho). A senha nova é gravada com PBKDF2; a sessão continua ativa depois da troca.
 
 ## Carteiras ✅
 
