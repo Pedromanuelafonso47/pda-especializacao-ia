@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { Store } from 'lucide-react'
+import { SessionMenu } from '@/modules/identity'
 import { useRealtimeStatus, type RealtimeStatus } from '@/shared/realtime'
 import { cn } from '@/shared/lib/utils'
 
@@ -61,9 +62,7 @@ export function SiteHeader() {
                 </Link>
               </li>
               <li>
-                <Link to="/login" className={navLinkClass}>
-                  Sign in
-                </Link>
+                <SessionMenu />
               </li>
             </ul>
           </nav>

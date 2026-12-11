@@ -10,3 +10,8 @@
 export { identityKeys, sessionQueryOptions } from './queries'
 export { readAccessToken, writeAccessToken } from './session-token'
 export type { Session, SessionUser } from '@/contracts/identity'
+export { signUp, logIn, logOut } from './api'
+export { useLogIn, useLogOut, useSignUp } from './mutations'
+export { SignInForm } from './features/sign-in-form'
+export { SignUpForm } from './features/sign-up-form'
+export { SessionMenu } from './features/session-menu'
