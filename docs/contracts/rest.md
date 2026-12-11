@@ -40,6 +40,9 @@ Todas as respostas de erro usam o envelope:
 | 409  | `QUOTE_STALE`                       | Preço, taxa, cupom ou estoque mudou desde a cotação | não         |
 | 409  | `IDEMPOTENCY_CONFLICT`              | Mesma `Idempotency-Key` com conteúdo diferente      | não         |
 | 422  | `COUPON_INVALID` / `COUPON_EXPIRED` | Cupom inexistente / vencido                         | não         |
+| 409  | `WALLET_DUPLICATE`                  | Endereço já cadastrado para este colecionador       | não         |
+| 409  | `WALLET_LIMIT_REACHED`              | Já há duas carteiras (principal e secundária)       | não         |
+| 409  | `WALLET_REJECTED`                   | A carteira recusou a conexão (simulado)             | não         |
 | 5xx  | `TRANSIENT`                         | Falha temporária                                    | **sim**     |
 
 Falhas sem resposta viram, no cliente, `NETWORK` ou `TIMEOUT` (`retryable`), `CANCELLED` ou `CONTRACT_VIOLATION`.
@@ -127,14 +130,17 @@ Quote = { id, version, lines: { lineId, nftId, editionId, quantity, unitPrice, l
 | PUT    | `/me/avatar`   | `{ dataUrl }` (imagem ≤ 1 MB)      | `200 Profile` · `422` |
 | PUT    | `/me/password` | `{ currentPassword, newPassword }` | `204` · `422`         |
 
-## Carteiras ⏳
+## Carteiras ✅
 
-| Método | Path                            | Requisição                                                    | Resposta                                                                     |
-| ------ | ------------------------------- | ------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| GET    | `/me/wallets`                   | —                                                             | `200 { items: Wallet[] }`                                                    |
-| POST   | `/me/wallets`                   | `{ label, address, network, role: 'primary' \| 'secondary' }` | `201 Wallet` · `422` · `409`                                                 |
-| PATCH  | `/me/wallets/:walletId`         | campos parciais                                               | `200 Wallet`                                                                 |
-| POST   | `/me/wallets/:walletId/connect` | `{ network }`                                                 | `200 { connection: 'connected' }` · `409` (recusada pela carteira, simulado) |
+| Método | Path                            | Requisição                                                    | Resposta                                                                                                  |
+| ------ | ------------------------------- | ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| GET    | `/me/wallets`                   | —                                                             | `200 { items: Wallet[] }`                                                                                 |
+| POST   | `/me/wallets`                   | `{ label, address, network, role: 'primary' \| 'secondary' }` | `201 Wallet` · `422` · `409 WALLET_DUPLICATE \| WALLET_LIMIT_REACHED`                                     |
+| PATCH  | `/me/wallets/:walletId`         | campos parciais                                               | `200 Wallet` · `422` · `404` · `409 WALLET_DUPLICATE`                                                     |
+| POST   | `/me/wallets/:walletId/connect` | `{ network }`                                                 | `200 { connection: 'connected' }` · `422` (rede diferente da carteira) · `409 WALLET_REJECTED` (simulado) |
+| DELETE | `/me/wallets/:walletId/connect` | —                                                             | `204` (idempotente)                                                                                       |
+
+`Wallet = { id, label, address, network, role, connection: 'connected' | 'disconnected' }`. Regras: no máximo duas carteiras por colecionador; uma só principal (escolher outra principal rebaixa a atual para secundária); endereço único por colecionador; trocar a rede desconecta a carteira. Redes simuladas: `ethereum`, `polygon`, `base`.
 
 ## Controle do mock (fora do produto)
 

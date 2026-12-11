@@ -129,6 +129,6 @@ Linha de base do scaffold (Lighthouse 12.6.1, 3 runs, mediana): [`reports/lighth
 | Identidade (cadastro, login, logout, expiração)                             | ✅ funcional, visual provisório                       |
 | Favoritos (otimista + rollback)                                             | ✅ funcional, visual provisório                       |
 | Carrinho + cotação + cupom                                                  | ✅ funcional, visual provisório                       |
-| Carteiras + perfil                                                          | ⏳                                                    |
+| Carteiras + perfil                                                          | ✅ carteiras; perfil pendente                         |
 | Checkout + pedidos (idempotência, pendente/confirmado/recusado)             | ⏳                                                    |
 | Fidelidade ao Figma, regressão visual, ajustes de performance               | ⏳                                                    |
