@@ -18,6 +18,7 @@ export function buildInitialState(scenario: Scenario): MockState {
     ),
     credentials: { ...SEED_CREDENTIALS },
     favorites: {},
+    carts: {},
     sessions: {},
     faultUses: {},
     eventSeq: 0,

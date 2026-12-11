@@ -9,6 +9,8 @@ import {
 import type { MockState } from '../../db/state'
 import type { MockRuntime } from '../../runtime'
 import { apiError, contractJson, toFieldErrors } from '../../network/responses'
+import { GUEST_CART_HEADER } from '@/contracts/cart'
+import { mergeGuestCart } from '../cart/service'
 import {
   addUser,
   createSession,
@@ -111,6 +113,10 @@ export function identityHandlers({ db, route }: MockRuntime) {
       const session = db.write((draft) =>
         createSession(draft, user.id, { now: Date.now(), ttlMs: ttl(), token }),
       )
+      // A visitor's cart moves into the collector's cart at sign-in.
+      const guest = request.headers.get(GUEST_CART_HEADER)
+      if (guest && /^[A-Za-z0-9-]{8,80}$/.test(guest))
+        db.write((draft) => mergeGuestCart(draft, guest, user.id))
       return contractJson(authResponseSchema, {
         session: { user, expiresAt: session.expiresAt },
         accessToken: token,

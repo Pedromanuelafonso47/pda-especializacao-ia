@@ -20,6 +20,12 @@ export const apiPaths = {
   // favorites
   favorites: '/me/favorites',
   favorite: '/me/favorites/:nftId',
+  // cart and pricing
+  cart: '/cart',
+  cartItems: '/cart/items',
+  cartItem: '/cart/items/:lineId',
+  cartCoupon: '/cart/coupon',
+  quotes: '/quotes',
 } as const
 
 export type ApiPath = (typeof apiPaths)[keyof typeof apiPaths]
