@@ -20,7 +20,9 @@ export function SessionMenu() {
 
   return (
     <div className="flex items-center gap-2">
-      <span className="text-sm font-semibold">{session.user.name}</span>
+      <span className="max-w-[10rem] truncate text-sm font-semibold" title={session.user.name}>
+        {session.user.name}
+      </span>
       <Button
         variant="outline"
         size="sm"

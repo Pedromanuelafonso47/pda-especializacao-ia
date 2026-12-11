@@ -43,10 +43,10 @@ export function SiteHeader() {
           <Store aria-hidden="true" className="size-7 text-primary" />
           NFT Marketplace
         </Link>
-        <div className="flex items-center gap-4">
+        <div className="flex min-w-0 flex-wrap items-center justify-end gap-x-4 gap-y-2">
           <RealtimeIndicator />
           <nav aria-label="Main">
-            <ul className="flex items-center gap-1">
+            <ul className="flex flex-wrap items-center justify-end gap-1">
               <li>
                 <Link
                   to="/"
