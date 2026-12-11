@@ -4,21 +4,21 @@
     "url": "/",
     "runs": 3,
     "scores": {
-      "performance": 89,
+      "performance": 78,
       "accessibility": 97,
       "best-practices": 96,
       "seo": 92
     },
     "metrics": {
-      "LCP": 3471.6194,
-      "CLS": 0,
-      "TBT": 10
+      "LCP": 3781.726350000001,
+      "CLS": 0.001978477199873483,
+      "TBT": 314.5000000000001
     },
-    "report": "mobile/-2026_10_15_00_32_48.report.html",
+    "report": "mobile\\-2026_12_11_03_36_04.report.html",
     "environment": {
       "lighthouse": "12.6.1",
-      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
-      "benchmarkIndex": 4213.5,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "benchmarkIndex": 1542.5,
       "formFactor": "mobile",
       "throttlingMethod": "simulate",
       "throttling": {
@@ -36,21 +36,21 @@
     "url": "/nfts/nft-001",
     "runs": 3,
     "scores": {
-      "performance": 89,
-      "accessibility": 100,
+      "performance": 79,
+      "accessibility": 96,
       "best-practices": 96,
       "seo": 92
     },
     "metrics": {
-      "LCP": 3468.16945,
-      "CLS": 0,
-      "TBT": 8.5
+      "LCP": 3999.6373999999996,
+      "CLS": 0.002702019624141296,
+      "TBT": 269
     },
-    "report": "mobile/nfts_nft_001-2026_10_15_00_33_31.report.html",
+    "report": "mobile\\nfts_nft_001-2026_12_11_03_36_24.report.html",
     "environment": {
       "lighthouse": "12.6.1",
-      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
-      "benchmarkIndex": 4256.5,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "benchmarkIndex": 1715.5,
       "formFactor": "mobile",
       "throttlingMethod": "simulate",
       "throttling": {
@@ -68,21 +68,21 @@
     "url": "/",
     "runs": 3,
     "scores": {
-      "performance": 100,
+      "performance": 97,
       "accessibility": 97,
       "best-practices": 96,
       "seo": 92
     },
     "metrics": {
-      "LCP": 743.6443999999999,
-      "CLS": 0.0003277677907098556,
-      "TBT": 0
+      "LCP": 1202.9602,
+      "CLS": 0.0011677859494899842,
+      "TBT": 17.5
     },
-    "report": "desktop/-2026_10_15_00_33_43.report.html",
+    "report": "desktop\\-2026_12_11_03_38_09.report.html",
     "environment": {
       "lighthouse": "12.6.1",
-      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
-      "benchmarkIndex": 4416.5,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "benchmarkIndex": 1671.5,
       "formFactor": "desktop",
       "throttlingMethod": "simulate",
       "throttling": {
@@ -100,21 +100,21 @@
     "url": "/nfts/nft-001",
     "runs": 3,
     "scores": {
-      "performance": 100,
-      "accessibility": 100,
+      "performance": 99,
+      "accessibility": 96,
       "best-practices": 96,
       "seo": 92
     },
     "metrics": {
-      "LCP": 772.26765,
-      "CLS": 0.00002878692029302747,
-      "TBT": 0
+      "LCP": 874.9955500000001,
+      "CLS": 0.0019207181854332665,
+      "TBT": 10
     },
-    "report": "desktop/nfts_nft_001-2026_10_15_00_34_36.report.html",
+    "report": "desktop\\nfts_nft_001-2026_12_11_03_39_04.report.html",
     "environment": {
       "lighthouse": "12.6.1",
-      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
-      "benchmarkIndex": 4333,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "benchmarkIndex": 1724,
       "formFactor": "desktop",
       "throttlingMethod": "simulate",
       "throttling": {

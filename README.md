@@ -2,9 +2,9 @@
 
 Marketplace de NFTs em React + TypeScript com APIs, sessão, carteiras, pagamentos e tempo real **simulados** (MSW + Socket.IO). O enunciado original está em [`docs/CHALLENGE.md`](docs/CHALLENGE.md).
 
-> **Status:** scaffolding + _walking skeleton_. Catálogo (busca, filtros, ordenação, paginação na URL), detalhe, `nft.updated` via Socket.IO, cenários de rede, testes E2E e auditoria Lighthouse já funcionam de ponta a ponta. As demais telas existem como rotas reservadas e são entregues por fatias (ver [`ARCHITECTURE.md`](ARCHITECTURE.md#status-das-fatias)).
+> **Status:** fatias de identidade, favoritos, carrinho e cotação, carteiras, checkout e pedidos e perfil do colecionador prontas, com E2E em desktop e mobile. Regressão visual com baselines `win32` (os `darwin` valem só para macOS). Lighthouse: desktop cumpre as metas; mobile fica abaixo de Performance (ver [`ARCHITECTURE.md`](ARCHITECTURE.md#performance)). Deploy na Vercel ainda não publicado. Ver [`ARCHITECTURE.md`](ARCHITECTURE.md#status-das-fatias).
 
-- Demo: _a publicar (Vercel)_
+- Demo: _a publicar (Vercel; ainda não publicado)_
 - Arquitetura: [`ARCHITECTURE.md`](ARCHITECTURE.md) · [`docs/ARQUITETURA.md`](docs/ARQUITETURA.md)
 - Domínio e linguagem ubíqua: [`docs/DOMINIOS.md`](docs/DOMINIOS.md)
 - Convenções de código: [`docs/GUIDELINES.md`](docs/GUIDELINES.md)

@@ -83,16 +83,18 @@ O cliente valida toda resposta na entrada (`apiRequest(schema, …)`), e o mock 
 
 ## Performance
 
-Linha de base do scaffold (Lighthouse 12.6.1, 3 runs, mediana): [`reports/lighthouse/summary.md`](reports/lighthouse/summary.md).
+Auditoria atual (Lighthouse 12.6.1, 3 execuções por página e perfil, mediana), com build otimizado e cenário `default`: [`reports/lighthouse/summary.md`](reports/lighthouse/summary.md). Metas do enunciado: Performance ≥ 90, Accessibility ≥ 95, Best Practices ≥ 95, SEO ≥ 90.
 
-| Perfil  | Página          | Perf | A11y |  BP | SEO |    LCP | CLS |   TBT |
-| ------- | --------------- | ---: | ---: | --: | --: | -----: | --: | ----: |
-| mobile  | `/`             |   89 |   97 |  96 |  92 | 3,47 s |   0 | 10 ms |
-| mobile  | `/nfts/nft-001` |   89 |  100 |  96 |  92 | 3,47 s |   0 |  9 ms |
-| desktop | `/`             |  100 |   97 |  96 |  92 | 0,74 s |   0 |  0 ms |
-| desktop | `/nfts/nft-001` |  100 |  100 |  96 |  92 | 0,77 s |   0 |  0 ms |
+| Perfil  | Página          | Perf | A11y |  BP | SEO |    LCP |   CLS |    TBT |
+| ------- | --------------- | ---: | ---: | --: | --: | -----: | ----: | -----: |
+| mobile  | `/`             |   78 |   97 |  96 |  92 | 3,78 s | 0,002 | 315 ms |
+| mobile  | `/nfts/nft-001` |   79 |   96 |  96 |  92 | 4,00 s | 0,003 | 269 ms |
+| desktop | `/`             |   97 |   97 |  96 |  92 | 1,20 s | 0,001 |  18 ms |
+| desktop | `/nfts/nft-001` |   99 |   96 |  96 |  92 | 0,88 s | 0,002 |  10 ms |
 
-**Causa do LCP mobile (89):** a cadeia é `main` → chunk do MSW (≈167 KB gzip) → registro e ativação do service worker → render → dados → imagem. O MSW precisa estar ativo antes da primeira requisição e faz parte da entrega auditada. Mitigações previstas para a fatia de UI:
+**Status frente às metas:** desktop cumpre todas; mobile **não** cumpre Performance (78–79 contra 90). Accessibility, Best Practices e SEO cumprem nos quatro casos. A linha de base do scaffold dava 89 no mobile; a queda acompanha o crescimento dos chunks (o chunk de render passou de ~284 KB sem gzip) e precisa ser investigada antes de declarar a meta atingida.
+
+**Causa do LCP mobile:** a cadeia é `main` → chunk do MSW (≈167 KB gzip) → registro e ativação do service worker → render → dados → imagem. O MSW precisa estar ativo antes da primeira requisição e faz parte da entrega auditada. Mitigações previstas para a fatia de UI:
 
 - shell estático e skeleton no `index.html`;
 - `preload` da imagem de destaque;
