@@ -19,6 +19,18 @@ export function buildInitialState(scenario: Scenario): MockState {
     credentials: { ...SEED_CREDENTIALS },
     favorites: {},
     carts: {},
+    wallets: {
+      usr_ana: [
+        {
+          id: 'wal-ana-main',
+          label: 'Main wallet',
+          address: '0x7a3f9c1e5b2d4a6f8e0c1b3d5f7a9e2c4b6d8f0a',
+          network: 'ethereum',
+          role: 'primary',
+          connection: 'disconnected',
+        },
+      ],
+    },
     sessions: {},
     faultUses: {},
     eventSeq: 0,

@@ -7,6 +7,7 @@ import { catalogHandlers } from './resources/catalog/handlers'
 import { cartHandlers } from './resources/cart/handlers'
 import { favoritesHandlers } from './resources/favorites/handlers'
 import { pricingHandlers } from './resources/pricing/handlers'
+import { walletsHandlers } from './resources/wallets/handlers'
 import { findSession, identityHandlers } from './resources/identity/handlers'
 
 /**
@@ -44,6 +45,7 @@ export function createMockRuntime({ storage }: { storage: StorageAdapter }) {
       ...favoritesHandlers(runtime),
       ...cartHandlers(runtime),
       ...pricingHandlers(runtime),
+      ...walletsHandlers(runtime),
       hub.handler,
     ],
   }

@@ -36,6 +36,22 @@ export function findSession(state: MockState, token: string | null, now = Date.n
   return user ? { status: 'active' as const, session, user } : { status: 'missing' as const }
 }
 
+/**
+ * Resolves the signed-in collector for a request that needs a session.
+ * Visitors get 401 UNAUTHENTICATED; expired sessions get 401 SESSION_EXPIRED.
+ */
+export function requireCollector(
+  db: { read: <Result>(selector: (state: Readonly<MockState>) => Result) => Result },
+  request: Request,
+): { userId: string } | { error: Response } {
+  const result = db.read((state) => findSession(state, bearerToken(request)))
+  if (result.status === 'expired')
+    return { error: apiError(401, 'SESSION_EXPIRED', 'Your session has expired') }
+  if (result.status === 'missing')
+    return { error: apiError(401, 'UNAUTHENTICATED', 'Not signed in') }
+  return { userId: result.user.id }
+}
+
 const newId = (prefix: string) => `${prefix}_${crypto.randomUUID().slice(0, 8)}`
 const newToken = () => crypto.randomUUID()
 

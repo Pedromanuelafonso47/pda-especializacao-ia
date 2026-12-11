@@ -16,6 +16,9 @@ export const API_ERROR_CODES = [
   'IDEMPOTENCY_CONFLICT', // 409, same Idempotency-Key with a different payload
   'COUPON_INVALID', // 422
   'COUPON_EXPIRED', // 422
+  'WALLET_DUPLICATE', // 409, the address is already registered for this collector
+  'WALLET_LIMIT_REACHED', // 409, a collector has at most a primary and a secondary wallet
+  'WALLET_REJECTED', // 409, the wallet refused the connection (simulated)
   'TRANSIENT', // 5xx / 503, safe to retry
 ] as const
 

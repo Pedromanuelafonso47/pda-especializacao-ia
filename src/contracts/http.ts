@@ -26,6 +26,10 @@ export const apiPaths = {
   cartItem: '/cart/items/:lineId',
   cartCoupon: '/cart/coupon',
   quotes: '/quotes',
+  // wallets
+  wallets: '/me/wallets',
+  wallet: '/me/wallets/:walletId',
+  walletConnection: '/me/wallets/:walletId/connect',
 } as const
 
 export type ApiPath = (typeof apiPaths)[keyof typeof apiPaths]

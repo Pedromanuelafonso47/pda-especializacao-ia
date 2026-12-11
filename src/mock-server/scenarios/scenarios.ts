@@ -100,6 +100,27 @@ export const SCENARIOS: ReadonlyArray<Scenario> = [
     sessionTtlMs: 4_000,
   },
   {
+    id: 'wallet-rejects',
+    label: 'Wallet rejects the connection',
+    description:
+      'Every connection attempt is refused by the wallet (409 WALLET_REJECTED). Registration and edits still work.',
+    seed: DEFAULT_SEED,
+    latency: realistic,
+    faults: [
+      {
+        id: 'wallet-connect-rejected',
+        path: '/me/wallets/:walletId/connect',
+        method: 'POST',
+        effect: {
+          kind: 'http-error',
+          status: 409,
+          code: 'WALLET_REJECTED',
+          message: 'The wallet refused the connection',
+        },
+      },
+    ],
+  },
+  {
     id: 'favorites-unavailable',
     label: 'Favorites unavailable',
     description: 'Changing favorites always fails with 503: optimistic updates must roll back.',

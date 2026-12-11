@@ -42,7 +42,7 @@ export type UserRecord = {
 export type SessionRecord = { token: string; userId: string; expiresAt: string }
 
 /** Bumped when the stored shape changes: older persisted state is discarded. */
-export const MOCK_SCHEMA_VERSION = 4
+export const MOCK_SCHEMA_VERSION = 5
 
 export type MockState = {
   schemaVersion: typeof MOCK_SCHEMA_VERSION
@@ -54,6 +54,18 @@ export type MockState = {
   credentials: Record<string, { salt: string; hash: string }>
   /** NFT ids per collector, most recently added first. */
   favorites: Record<string, Array<string>>
+  /** Wallets per collector (at most two). */
+  wallets: Record<
+    string,
+    Array<{
+      id: string
+      label: string
+      address: string
+      network: 'ethereum' | 'polygon' | 'base'
+      role: 'primary' | 'secondary'
+      connection: 'connected' | 'disconnected'
+    }>
+  >
   /** Carts keyed by owner (see resources/cart/service.ts). */
   carts: Record<
     string,
