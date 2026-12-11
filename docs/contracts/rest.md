@@ -75,7 +75,7 @@ NftDetail  = NftSummary & { description, gallery: ImageRef[], tags: string[], mi
 ImageRef   = { src, alt, width, height }
 ```
 
-## Favoritos ⏳
+## Favoritos ✅
 
 | Método | Path                   | Resposta                      |
 | ------ | ---------------------- | ----------------------------- |

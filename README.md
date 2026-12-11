@@ -75,17 +75,18 @@ O MSW intercepta REST (`/api/v1/*`) e o Socket.IO (path `/realtime/`, só WebSoc
 - No botão **Mocks** (canto inferior esquerdo, presente também no build publicado).
 - Via HTTP: `POST /__mock/reset` com `{ "scenario": "<id>" }`.
 
-| Cenário            | Comportamento                                                                         |
-| ------------------ | ------------------------------------------------------------------------------------- |
-| `default`          | Catálogo completo (64 NFTs, 8 categorias), latência 60–180 ms                         |
-| `empty-catalog`    | Nenhum NFT: estados vazios                                                            |
-| `slow-network`     | Toda chamada leva 2,5 s: skeletons visíveis                                           |
-| `variable-latency` | Latência determinística (seed) entre 100 ms e 2 s                                     |
-| `out-of-order`     | Listagens alternam 1,5 s / 150 ms: respostas antigas chegam depois                    |
-| `flaky-catalog`    | 3 primeiras listagens falham com 503 (retry automático → erro → "Try again" recupera) |
-| `server-errors`    | Catálogo sempre responde 500                                                          |
-| `offline`          | Toda requisição de API falha na rede                                                  |
-| `session-expired`  | Sessões duram 4 s: a expiração durante a navegação é reproduzível                     |
+| Cenário                 | Comportamento                                                                         |
+| ----------------------- | ------------------------------------------------------------------------------------- |
+| `default`               | Catálogo completo (64 NFTs, 8 categorias), latência 60–180 ms                         |
+| `empty-catalog`         | Nenhum NFT: estados vazios                                                            |
+| `slow-network`          | Toda chamada leva 2,5 s: skeletons visíveis                                           |
+| `variable-latency`      | Latência determinística (seed) entre 100 ms e 2 s                                     |
+| `out-of-order`          | Listagens alternam 1,5 s / 150 ms: respostas antigas chegam depois                    |
+| `flaky-catalog`         | 3 primeiras listagens falham com 503 (retry automático → erro → "Try again" recupera) |
+| `server-errors`         | Catálogo sempre responde 500                                                          |
+| `offline`               | Toda requisição de API falha na rede                                                  |
+| `session-expired`       | Sessões duram 4 s: a expiração durante a navegação é reproduzível                     |
+| `favorites-unavailable` | Alterar favoritos sempre falha com 503: a UI volta ao estado anterior e avisa         |
 
 Cenários de sessão expirada, cupom, preço alterado no checkout, timeout de pedido e pagamento recusado entram com as fatias correspondentes.
 
@@ -107,6 +108,7 @@ Cenários de sessão expirada, cupom, preço alterado no checkout, timeout de pe
 | Erro persistente               | `/?scenario=server-errors`                                                                                |
 | Sem conexão                    | `/?scenario=offline`                                                                                      |
 | Sessão expirada                | `/login?scenario=session-expired`, entrar, esperar 5 s e abrir `/profile`                                 |
+| Favorito recusado (rollback)   | `/login?scenario=favorites-unavailable`, entrar, abrir um NFT e tocar em "Favorite"                       |
 | Respostas fora de ordem        | `/?scenario=out-of-order` e troque filtros rapidamente: a UI sempre mostra o resultado dos filtros atuais |
 | NFT inexistente                | `/nfts/qualquer-coisa`                                                                                    |
 | Rota inexistente               | `/nao-existe`                                                                                             |

@@ -127,7 +127,7 @@ Linha de base do scaffold (Lighthouse 12.6.1, 3 runs, mediana): [`reports/lighth
 | Catálogo (busca, filtros, ordenação, paginação, destaques)                  | ✅ funcional, visual provisório                       |
 | Detalhe (galeria, edições)                                                  | 🟡 parcial (quantidade, favoritos e compra pendentes) |
 | Identidade (cadastro, login, logout, expiração)                             | ✅ funcional, visual provisório                       |
-| Favoritos (otimista + rollback)                                             | ⏳                                                    |
+| Favoritos (otimista + rollback)                                             | ✅ funcional, visual provisório                       |
 | Carrinho + cotação + cupom                                                  | ⏳                                                    |
 | Carteiras + perfil                                                          | ⏳                                                    |
 | Checkout + pedidos (idempotência, pendente/confirmado/recusado)             | ⏳                                                    |
