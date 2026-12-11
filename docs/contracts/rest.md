@@ -49,9 +49,9 @@ Falhas sem resposta viram, no cliente, `NETWORK` ou `TIMEOUT` (`retryable`), `CA
 | Método | Path            | Requisição                                              | Resposta                                                                          | Status |
 | ------ | --------------- | ------------------------------------------------------- | --------------------------------------------------------------------------------- | ------ |
 | GET    | `/auth/session` | —                                                       | `200 { session: { user, expiresAt } }` · `401 UNAUTHENTICATED \| SESSION_EXPIRED` | ✅     |
-| POST   | `/auth/signup`  | `{ name, email, password }`                             | `201 { session, accessToken }` · `409 EMAIL_TAKEN` · `422`                        | ⏳     |
-| POST   | `/auth/login`   | `{ email, password }` + header do carrinho de visitante | `200 { session, accessToken }` (carrinho de visitante mesclado) · `401` · `422`   | ⏳     |
-| POST   | `/auth/logout`  | —                                                       | `204`                                                                             | ⏳     |
+| POST   | `/auth/signup`  | `{ name, email, password }`                             | `201 { session, accessToken }` · `409 EMAIL_TAKEN` · `422`                        | ✅     |
+| POST   | `/auth/login`   | `{ email, password }` + header do carrinho de visitante | `200 { session, accessToken }` (carrinho de visitante mesclado) · `401` · `422`   | ✅     |
+| POST   | `/auth/logout`  | —                                                       | `204`                                                                             | ✅     |
 
 `user = { id, name, email, avatar: ImageRef | null }`
 

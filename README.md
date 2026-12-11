@@ -85,6 +85,7 @@ O MSW intercepta REST (`/api/v1/*`) e o Socket.IO (path `/realtime/`, só WebSoc
 | `flaky-catalog`    | 3 primeiras listagens falham com 503 (retry automático → erro → "Try again" recupera) |
 | `server-errors`    | Catálogo sempre responde 500                                                          |
 | `offline`          | Toda requisição de API falha na rede                                                  |
+| `session-expired`  | Sessões duram 4 s: a expiração durante a navegação é reproduzível                     |
 
 Cenários de sessão expirada, cupom, preço alterado no checkout, timeout de pedido e pagamento recusado entram com as fatias correspondentes.
 
@@ -105,6 +106,7 @@ Cenários de sessão expirada, cupom, preço alterado no checkout, timeout de pe
 | Falha + nova tentativa         | `/?scenario=flaky-catalog` (erro após os retries; "Try again" recupera)                                   |
 | Erro persistente               | `/?scenario=server-errors`                                                                                |
 | Sem conexão                    | `/?scenario=offline`                                                                                      |
+| Sessão expirada                | `/login?scenario=session-expired`, entrar, esperar 5 s e abrir `/profile`                                 |
 | Respostas fora de ordem        | `/?scenario=out-of-order` e troque filtros rapidamente: a UI sempre mostra o resultado dos filtros atuais |
 | NFT inexistente                | `/nfts/qualquer-coisa`                                                                                    |
 | Rota inexistente               | `/nao-existe`                                                                                             |
@@ -114,7 +116,14 @@ Cenários de sessão expirada, cupom, preço alterado no checkout, timeout de pe
 
 ## Credenciais fictícias
 
-Serão definidas com a fatia de identidade (pelo menos dois colecionadores). Senhas são armazenadas apenas como hash no banco simulado.
+Colecionadores de teste do backend simulado (dados fictícios, só existem no ambiente de mocks):
+
+| E-mail               | Senha             |
+| -------------------- | ----------------- |
+| `ana@example.test`   | `ana-demo-2026`   |
+| `bruno@example.test` | `bruno-demo-2026` |
+
+Senhas são armazenadas apenas como hash PBKDF2-SHA256 (210 mil iterações, sal por usuário) no banco simulado. Cadastros criados na demo também ficam só no `localStorage` do navegador.
 
 ## Deploy
 
