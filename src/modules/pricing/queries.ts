@@ -12,6 +12,7 @@ export function quoteFingerprint(cart: Cart): string {
 }
 
 export const quoteKeys = {
+  all: (owner: string) => ['private', owner, 'quote'] as const,
   current: (owner: string, cart: Cart) =>
     ['private', owner, 'quote', quoteFingerprint(cart)] as const,
 }

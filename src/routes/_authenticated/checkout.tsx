@@ -1,7 +1,12 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { PagePlaceholder } from '../-layout/page-placeholder'
+import { CheckoutPage } from '../-checkout/checkout-page'
 
 export const Route = createFileRoute('/_authenticated/checkout')({
   head: () => ({ meta: [{ title: 'Checkout · NFT Marketplace' }] }),
-  component: () => <PagePlaceholder title="Checkout" slice="checkout & orders" />,
+  component: () => (
+    <div className="flex flex-col gap-6">
+      <h1 className="text-3xl font-bold">Checkout</h1>
+      <CheckoutPage />
+    </div>
+  ),
 })
