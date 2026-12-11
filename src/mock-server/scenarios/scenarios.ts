@@ -11,6 +11,8 @@ export type FaultEffect =
   | { kind: 'network-error' }
   /** Never answers; the client's own timeout fires. */
   | { kind: 'timeout' }
+  /** The request is processed, then the answer is lost: the client sees a timeout after the effect happened. */
+  | { kind: 'lost-response' }
 
 export type FaultRule = {
   id: string
@@ -33,6 +35,8 @@ export type Scenario = {
   faults: Array<FaultRule>
   /** Lifetime of sessions created while this scenario runs. Default: 8 hours. */
   sessionTtlMs?: number
+  /** How simulated payments settle. Default: confirmed after 1.2 s. */
+  settlement?: { delayMs: number; outcome: 'confirmed' | 'rejected'; reason?: string }
   prepare?: (state: MockState) => void
 }
 
@@ -98,6 +102,33 @@ export const SCENARIOS: ReadonlyArray<Scenario> = [
     latency: realistic,
     faults: [],
     sessionTtlMs: 4_000,
+  },
+  {
+    id: 'payment-declined',
+    label: 'Payment declined',
+    description:
+      'Orders are accepted but the payment is refused a moment later. The cart stays as it was.',
+    seed: DEFAULT_SEED,
+    latency: realistic,
+    faults: [],
+    settlement: { delayMs: 1_200, outcome: 'rejected', reason: 'Payment declined by the wallet' },
+  },
+  {
+    id: 'order-response-lost',
+    label: 'Order answer lost',
+    description:
+      'The first order is created but its answer never arrives. The retry must recover the same order.',
+    seed: DEFAULT_SEED,
+    latency: realistic,
+    faults: [
+      {
+        id: 'order-created-then-lost',
+        path: '/orders',
+        method: 'POST',
+        effect: { kind: 'lost-response' },
+        times: 1,
+      },
+    ],
   },
   {
     id: 'wallet-rejects',

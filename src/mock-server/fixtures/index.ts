@@ -19,6 +19,9 @@ export function buildInitialState(scenario: Scenario): MockState {
     credentials: { ...SEED_CREDENTIALS },
     favorites: {},
     carts: {},
+    quotes: {},
+    orders: {},
+    orderKeys: {},
     wallets: {
       usr_ana: [
         {

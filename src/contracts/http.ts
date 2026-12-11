@@ -30,6 +30,9 @@ export const apiPaths = {
   wallets: '/me/wallets',
   wallet: '/me/wallets/:walletId',
   walletConnection: '/me/wallets/:walletId/connect',
+  // orders
+  orders: '/orders',
+  order: '/orders/:orderId',
 } as const
 
 export type ApiPath = (typeof apiPaths)[keyof typeof apiPaths]

@@ -42,7 +42,47 @@ export type UserRecord = {
 export type SessionRecord = { token: string; userId: string; expiresAt: string }
 
 /** Bumped when the stored shape changes: older persisted state is discarded. */
-export const MOCK_SCHEMA_VERSION = 5
+export const MOCK_SCHEMA_VERSION = 6
+
+/** The receipt is a snapshot: later catalog changes never alter it. */
+export type ReceiptRecord = {
+  items: Array<{
+    nftId: string
+    editionId: string
+    name: string
+    editionName: string
+    quantity: number
+    unitPrice: string
+    lineTotal: string
+  }>
+  subtotal: string
+  discount: string
+  networkFee: string
+  total: string
+  couponCode: string | null
+  network: 'ethereum' | 'polygon' | 'base'
+  walletAddress: string
+  txHash: string
+  explorerUrl: string
+}
+
+export type OrderRecord = {
+  id: string
+  owner: string
+  status: 'pending' | 'confirmed' | 'rejected'
+  version: number
+  /** Set only when confirmed. */
+  receipt: ReceiptRecord | null
+  /** What the receipt will say if the payment is confirmed. */
+  pendingReceipt: ReceiptRecord
+  rejectionReason: string | null
+  /** When the simulated payment settles (epoch ms) and how. */
+  settleAt: number
+  outcome: 'confirmed' | 'rejected'
+  settleReason: string | null
+  purchased: Array<{ lineId: string; nftId: string; editionId: string; quantity: number }>
+  createdAt: string
+}
 
 export type MockState = {
   schemaVersion: typeof MOCK_SCHEMA_VERSION
@@ -54,6 +94,12 @@ export type MockState = {
   credentials: Record<string, { salt: string; hash: string }>
   /** NFT ids per collector, most recently added first. */
   favorites: Record<string, Array<string>>
+  /** Quotes issued by POST /quotes, remembered so an order can be checked against them. */
+  quotes: Record<string, { owner: string; fingerprint: string; version: number }>
+  /** Orders by id. A pending order carries the receipt it will have once confirmed. */
+  orders: Record<string, OrderRecord>
+  /** Idempotency keys: one attempt, one order. */
+  orderKeys: Record<string, { owner: string; fingerprint: string; orderId: string }>
   /** Wallets per collector (at most two). */
   wallets: Record<
     string,

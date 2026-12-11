@@ -23,3 +23,24 @@ export function nftUpdatedEvent(
     data: update.data,
   }
 }
+
+export function orderUpdatedEvent(
+  db: MockDb,
+  order: {
+    id: string
+    owner: string
+    status: 'pending' | 'confirmed' | 'rejected'
+    version: number
+    rejectionReason: string | null
+  },
+): RealtimeEventInput {
+  return {
+    id: nextEventId(db),
+    type: 'order.updated',
+    resource: { type: 'order', id: order.id },
+    version: order.version,
+    occurredAt: new Date().toISOString(),
+    scope: { kind: 'user', userId: order.owner },
+    data: { orderId: order.id, status: order.status, reason: order.rejectionReason },
+  }
+}

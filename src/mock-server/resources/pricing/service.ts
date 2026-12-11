@@ -85,3 +85,27 @@ export function buildQuote(state: Readonly<MockState>, key: CartOwnerKey, now: n
     expiresAt: new Date(now + QUOTE_TTL_MS).toISOString(),
   }
 }
+
+/** What the quote priced: lines, prices, coupon and total. Any change here makes the quote stale. */
+export function fingerprintQuote(quote: Quote): string {
+  return JSON.stringify({
+    lines: quote.lines.map((line) => [
+      line.lineId,
+      line.nftId,
+      line.editionId,
+      line.quantity,
+      line.unitPrice,
+    ]),
+    total: quote.total,
+    coupon: quote.couponCode,
+  })
+}
+
+/** Keeps the quotes the API has issued, so an order can be checked against the one the collector saw. */
+const QUOTE_MEMORY = 25
+
+export function rememberQuote(draft: MockState, owner: CartOwnerKey, quote: Quote): void {
+  draft.quotes[quote.id] = { owner, fingerprint: fingerprintQuote(quote), version: quote.version }
+  const ids = Object.keys(draft.quotes)
+  for (const id of ids.slice(0, Math.max(0, ids.length - QUOTE_MEMORY))) delete draft.quotes[id]
+}

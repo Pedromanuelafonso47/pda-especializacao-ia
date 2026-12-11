@@ -45,7 +45,7 @@ export function createNetworkConditions(db: MockDb) {
     },
 
     /** Applies latency, then returns a fault response if one matches. */
-    async intercept(method: Method, path: string): Promise<Response | undefined> {
+    async intercept(method: Method, path: string): Promise<Response | 'lost' | undefined> {
       const isList = method === 'GET' && path === '/nfts'
       await delay(
         latencyFor(isList && scenario.listLatency ? scenario.listLatency : scenario.latency),
@@ -59,6 +59,8 @@ export function createNetworkConditions(db: MockDb) {
         case 'timeout':
           await delay('infinite')
           return undefined
+        case 'lost-response':
+          return 'lost'
         case 'http-error':
           return apiError(
             fault.effect.status,
@@ -86,6 +88,12 @@ export function createRoute(network: NetworkConditions) {
       `*${API_PREFIX}${path}`,
       async (info) => {
         const intercepted = await network.intercept(method, path)
+        if (intercepted === 'lost') {
+          // The server does the work, then the answer is lost on the way back.
+          await resolver(info)
+          await delay('infinite')
+          return undefined
+        }
         return intercepted ?? resolver(info)
       },
     )
