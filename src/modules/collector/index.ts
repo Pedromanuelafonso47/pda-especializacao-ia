@@ -1,8 +1,11 @@
 /**
  * Bounded context: Collector profile (Perfil do colecionador).
  *
- * Owns profile data, avatar and password change.
- *
- * Scaffold status: interface reserved; implemented in the collector slice.
+ * Owns the profile data, the avatar and the password change. Profile changes
+ * refresh the session shown in the header.
  */
-export {}
+export { profileKeys, profileQueryOptions } from './queries'
+export { useProfile, useUpdateProfile, useUploadAvatar, useChangePassword } from './mutations'
+export { ProfileForm } from './features/profile-form'
+export { AvatarField } from './features/avatar-field'
+export { PasswordForm } from './features/password-form'
