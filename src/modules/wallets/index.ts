@@ -1,9 +1,16 @@
 /**
  * Bounded context: Wallets (Carteiras).
  *
- * Owns primary/secondary wallets, networks and the simulated wallet
- * connection (connect, reject, disconnect) used by checkout.
- *
- * Scaffold status: interface reserved; implemented in the wallets slice.
+ * Owns the collector's primary and secondary wallets, their networks and the
+ * simulated connection (connect, refuse, disconnect) that checkout relies on.
  */
-export {}
+export { walletKeys, walletsQueryOptions } from './queries'
+export {
+  useWallets,
+  useCreateWallet,
+  useUpdateWallet,
+  useConnectWallet,
+  useDisconnectWallet,
+} from './mutations'
+export { WalletForm } from './features/wallet-form'
+export { WalletCard } from './features/wallet-card'
