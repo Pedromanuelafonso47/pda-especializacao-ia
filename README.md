@@ -86,6 +86,8 @@ O MSW intercepta REST (`/api/v1/*`) e o Socket.IO (path `/realtime/`, só WebSoc
 | `server-errors`         | Catálogo sempre responde 500                                                                               |
 | `offline`               | Toda requisição de API falha na rede                                                                       |
 | `session-expired`       | Sessões duram 4 s: a expiração durante a navegação é reproduzível                                          |
+| `payment-declined`      | Pedidos são aceitos, mas o pagamento é recusado ao liquidar; o carrinho continua como estava               |
+| `order-response-lost`   | O primeiro pedido é criado mas a resposta se perde; o reenvio recupera o mesmo pedido                      |
 | `wallet-rejects`        | Toda tentativa de conexão de carteira é recusada (409 `WALLET_REJECTED`); cadastro e edição seguem normais |
 | `favorites-unavailable` | Alterar favoritos sempre falha com 503: a UI volta ao estado anterior e avisa                              |
 
@@ -102,21 +104,23 @@ Cenários de sessão expirada, cupom, preço alterado no checkout, timeout de pe
 
 ## Reproduzir fluxos de falha
 
-| Fluxo                          | Como                                                                                                      |
-| ------------------------------ | --------------------------------------------------------------------------------------------------------- |
-| Carregamento lento + skeletons | `/?scenario=slow-network`                                                                                 |
-| Falha + nova tentativa         | `/?scenario=flaky-catalog` (erro após os retries; "Try again" recupera)                                   |
-| Erro persistente               | `/?scenario=server-errors`                                                                                |
-| Sem conexão                    | `/?scenario=offline`                                                                                      |
-| Sessão expirada                | `/login?scenario=session-expired`, entrar, esperar 5 s e abrir `/profile`                                 |
-| Carteira recusada              | `/login?scenario=wallet-rejects`, entrar, abrir Carteiras e tocar em "Connect"                            |
-| Favorito recusado (rollback)   | `/login?scenario=favorites-unavailable`, entrar, abrir um NFT e tocar em "Favorite"                       |
-| Respostas fora de ordem        | `/?scenario=out-of-order` e troque filtros rapidamente: a UI sempre mostra o resultado dos filtros atuais |
-| NFT inexistente                | `/nfts/qualquer-coisa`                                                                                    |
-| Rota inexistente               | `/nao-existe`                                                                                             |
-| Preço alterado em tempo real   | Painel Mocks → "Change price" (ex.: `nft-001`)                                                            |
-| Evento duplicado/antigo        | Painel Mocks → "Replay last event" (não altera a UI)                                                      |
-| Queda do socket                | Painel Mocks → "Drop socket" (indicador vai a "Reconnecting…" e volta a "Live")                           |
+| Fluxo                           | Como                                                                                                      |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Carregamento lento + skeletons  | `/?scenario=slow-network`                                                                                 |
+| Falha + nova tentativa          | `/?scenario=flaky-catalog` (erro após os retries; "Try again" recupera)                                   |
+| Erro persistente                | `/?scenario=server-errors`                                                                                |
+| Sem conexão                     | `/?scenario=offline`                                                                                      |
+| Sessão expirada                 | `/login?scenario=session-expired`, entrar, esperar 5 s e abrir `/profile`                                 |
+| Pagamento recusado              | `/login?scenario=payment-declined`, comprar um NFT e confirmar no checkout                                |
+| Resposta perdida (sem duplicar) | `/login?scenario=order-response-lost`, comprar e confirmar: um só pedido, depois do reenvio automático    |
+| Carteira recusada               | `/login?scenario=wallet-rejects`, entrar, abrir Carteiras e tocar em "Connect"                            |
+| Favorito recusado (rollback)    | `/login?scenario=favorites-unavailable`, entrar, abrir um NFT e tocar em "Favorite"                       |
+| Respostas fora de ordem         | `/?scenario=out-of-order` e troque filtros rapidamente: a UI sempre mostra o resultado dos filtros atuais |
+| NFT inexistente                 | `/nfts/qualquer-coisa`                                                                                    |
+| Rota inexistente                | `/nao-existe`                                                                                             |
+| Preço alterado em tempo real    | Painel Mocks → "Change price" (ex.: `nft-001`)                                                            |
+| Evento duplicado/antigo         | Painel Mocks → "Replay last event" (não altera a UI)                                                      |
+| Queda do socket                 | Painel Mocks → "Drop socket" (indicador vai a "Reconnecting…" e volta a "Live")                           |
 
 ## Credenciais fictícias
 

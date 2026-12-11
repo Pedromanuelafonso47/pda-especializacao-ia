@@ -7,7 +7,7 @@ Legenda: **[implementado]** já roda no código; **[planejado]** é a decisão t
 ## Visão geral
 
 - **DDD:** oito bounded contexts (`identity`, `catalog`, `favorites`, `cart`, `pricing`, `checkout`, `collector`, `wallets`), cada um em `src/modules/<ctx>` com uma interface pública (`index.ts`). Os contratos em `src/contracts` são a _published language_ entre o cliente e o backend simulado.
-- **Módulos profundos:** pouca superfície e muito comportamento por trás (`EthAmount`, `CatalogQuery`, `RealtimeClient`, `MockDb`, e depois `checkoutMachine` e `diffQuote`).
+- **Módulos profundos:** pouca superfície e muito comportamento por trás (`EthAmount`, `CatalogQuery`, `RealtimeClient`, `MockDb`, `purchaseAttempt`).
 - **Colocation:** UI de uso único fica junto da rota (`routes/-home/`), features agrupam componente, hook e skeleton, e testes unitários ficam ao lado do código.
 - **A rede é o seam principal:** o app só conhece axios e socket.io-client reais. O MSW substitui o backend _na rede_ em dev, na demo e nos testes ([ADR-0002](docs/adr/0002-rede-como-seam.md)).
 
@@ -26,7 +26,7 @@ O cliente valida toda resposta na entrada (`apiRequest(schema, …)`), e o mock 
 - **[implementado]** `/_authenticated` (layout sem path) protege checkout, pedidos, perfil e carteiras via `beforeLoad` e redireciona com `redirect`. O `redirect` do login só aceita paths da mesma origem, o que evita open redirect.
 - **[implementado]** O socket se reconecta com as novas credenciais quando o usuário muda. Eventos com `scope.userId` diferente da sessão atual são descartados.
 - **[planejado]** Login, cadastro e logout. Logout e troca de usuário vão limpar `['private']`, desconectar o socket e resetar o ledger de eventos.
-- **[planejado]** O rascunho de checkout fica em `sessionStorage` com chave por `userId`, para retomada após reautenticação do mesmo usuário.
+- **[implementado]** A tentativa de compra (chave de idempotência, cotação usada e pedido) fica em `localStorage`, e o conteúdo que a identifica inclui o `userId`: outro colecionador no mesmo navegador nunca retoma o pedido de quem comprou antes.
 
 ## Estado do carrinho **[planejado]**
 
@@ -34,7 +34,7 @@ O cliente valida toda resposta na entrada (`apiRequest(schema, …)`), e o mock 
 - No login, o servidor faz o merge do carrinho de visitante de forma atômica, respeitando disponibilidade e `maxPerOrder`, e o cliente descarta o token.
 - O cupom é parte do carrinho (`PUT/DELETE /cart/coupon`), validado pelo servidor (`COUPON_INVALID`/`COUPON_EXPIRED`).
 - Subtotal, desconto, taxa e total vêm sempre da cotação (`POST /quotes`). O cliente não recalcula total; só formata. `EthAmount` é usado para exibir subtotais de linha e diferenças.
-- `nft.updated` invalida carrinho e cotação e anuncia a mudança (aria-live). O checkout compara a cotação aceita com a atual (`diffQuote`) e exige nova confirmação quando algo mudou.
+- `nft.updated` invalida carrinho e cotação. O checkout confirma o total exibido: mudança de preço aparece destacada e não bloqueia a compra, porque o colecionador vê o novo total antes de confirmar. Esgotado ou estoque insuficiente bloqueiam. Se a cotação mudou entre a tela e o envio, o servidor recusa com `QUOTE_STALE` e a tela pede nova confirmação.
 
 ## Estratégia de cache, retries e sincronização **[implementado]**
 
@@ -130,5 +130,5 @@ Linha de base do scaffold (Lighthouse 12.6.1, 3 runs, mediana): [`reports/lighth
 | Favoritos (otimista + rollback)                                             | ✅ funcional, visual provisório                       |
 | Carrinho + cotação + cupom                                                  | ✅ funcional, visual provisório                       |
 | Carteiras + perfil                                                          | ✅ carteiras; perfil pendente                         |
-| Checkout + pedidos (idempotência, pendente/confirmado/recusado)             | ⏳                                                    |
+| Checkout + pedidos (idempotência, pendente/confirmado/recusado)             | ✅ funcional, visual provisório                       |
 | Fidelidade ao Figma, regressão visual, ajustes de performance               | ⏳                                                    |

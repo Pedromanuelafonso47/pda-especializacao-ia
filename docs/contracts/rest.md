@@ -112,14 +112,21 @@ Quote = { id, version, lines: { lineId, nftId, editionId, quantity, unitPrice, l
           expiresAt }
 ```
 
-## Pedidos ⏳
+## Pedidos ✅
 
-| Método | Path               | Requisição                                                                          | Resposta                                                                                                                |
-| ------ | ------------------ | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| POST   | `/orders`          | header `Idempotency-Key`; `{ quoteId, quoteVersion, walletId, network, collector }` | `201 Order` (novo) · `200 Order` (mesma tentativa) · `409 QUOTE_STALE \| IDEMPOTENCY_CONFLICT \| AVAILABILITY_CONFLICT` |
-| GET    | `/orders/:orderId` | —                                                                                   | `200 Order` · `403` · `404`                                                                                             |
+| Método | Path               | Requisição                                                                          | Resposta                                                                                                                                                                                |
+| ------ | ------------------ | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| POST   | `/orders`          | header `Idempotency-Key`; `{ quoteId, quoteVersion, walletId, network, collector }` | `201 Order` (novo) · `200 Order` (mesma tentativa) · `409 QUOTE_STALE \| IDEMPOTENCY_CONFLICT \| AVAILABILITY_CONFLICT` · `422` (carteira não conectada, carrinho vazio, chave ausente) |
+| GET    | `/orders/:orderId` | —                                                                                   | `200 Order` · `403` · `404`                                                                                                                                                             |
 
 `Order = { id, status: 'pending' | 'confirmed' | 'rejected', version, receipt: Receipt | null, rejectionReason }`. O `Receipt` é um snapshot (itens, preços, desconto, taxa, total, `txHash`, `explorerUrl`) e nunca é recalculado.
+
+Regras:
+
+- A chave identifica uma **tentativa**: mesma chave e mesmo conteúdo devolvem o mesmo pedido; mesma chave com conteúdo diferente gera `IDEMPOTENCY_CONFLICT` e nenhum pedido.
+- A cotação precisa ser a última emitida: se preço, taxa, cupom ou estoque mudaram, `QUOTE_STALE`. Esgotado ou quantidade acima do estoque: `AVAILABILITY_CONFLICT`.
+- O pedido nasce `pending`. Depois do prazo da liquidação simulada (lida ao consultar o pedido), vira `confirmed` (recibo, estoque reduzido, itens comprados saem do carrinho) ou `rejected` (carrinho intacto). Estados terminais não mudam mais.
+- Eventos: `order.updated` a cada mudança de estado.
 
 ## Perfil ⏳
 
