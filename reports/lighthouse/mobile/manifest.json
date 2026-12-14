@@ -2,20 +2,56 @@
   {
     "url": "http://localhost:4173/",
     "isRepresentativeRun": false,
-    "htmlPath": "C:\\Users\\HP\\Documents\\Desafio-FRont-end\\frontend-challenge\\reports\\lighthouse\\mobile\\-2026_12_11_03_35_20.report.html",
-    "jsonPath": "C:\\Users\\HP\\Documents\\Desafio-FRont-end\\frontend-challenge\\reports\\lighthouse\\mobile\\-2026_12_11_03_35_20.report.json",
+    "htmlPath": "C:\\Users\\HP\\Documents\\Desafio-FRont-end\\frontend-challenge\\reports\\lighthouse\\mobile\\-2026_12_14_02_17_35.report.html",
+    "jsonPath": "C:\\Users\\HP\\Documents\\Desafio-FRont-end\\frontend-challenge\\reports\\lighthouse\\mobile\\-2026_12_14_02_17_35.report.json",
+    "summary": {
+      "performance": 0.8,
+      "accessibility": 0.97,
+      "best-practices": 0.96,
+      "seo": 0.92
+    }
+  },
+  {
+    "url": "http://localhost:4173/",
+    "isRepresentativeRun": false,
+    "htmlPath": "C:\\Users\\HP\\Documents\\Desafio-FRont-end\\frontend-challenge\\reports\\lighthouse\\mobile\\-2026_12_14_02_18_14.report.html",
+    "jsonPath": "C:\\Users\\HP\\Documents\\Desafio-FRont-end\\frontend-challenge\\reports\\lighthouse\\mobile\\-2026_12_14_02_18_14.report.json",
+    "summary": {
+      "performance": 0.81,
+      "accessibility": 0.97,
+      "best-practices": 0.96,
+      "seo": 0.92
+    }
+  },
+  {
+    "url": "http://localhost:4173/nfts/nft-001",
+    "isRepresentativeRun": false,
+    "htmlPath": "C:\\Users\\HP\\Documents\\Desafio-FRont-end\\frontend-challenge\\reports\\lighthouse\\mobile\\nfts_nft_001-2026_12_14_02_18_46.report.html",
+    "jsonPath": "C:\\Users\\HP\\Documents\\Desafio-FRont-end\\frontend-challenge\\reports\\lighthouse\\mobile\\nfts_nft_001-2026_12_14_02_18_46.report.json",
+    "summary": {
+      "performance": 0.8,
+      "accessibility": 0.96,
+      "best-practices": 0.96,
+      "seo": 0.92
+    }
+  },
+  {
+    "url": "http://localhost:4173/nfts/nft-001",
+    "isRepresentativeRun": false,
+    "htmlPath": "C:\\Users\\HP\\Documents\\Desafio-FRont-end\\frontend-challenge\\reports\\lighthouse\\mobile\\nfts_nft_001-2026_12_14_02_19_01.report.html",
+    "jsonPath": "C:\\Users\\HP\\Documents\\Desafio-FRont-end\\frontend-challenge\\reports\\lighthouse\\mobile\\nfts_nft_001-2026_12_14_02_19_01.report.json",
     "summary": {
       "performance": 0.76,
-      "accessibility": 0.97,
+      "accessibility": 0.96,
       "best-practices": 0.96,
       "seo": 0.92
     }
   },
   {
     "url": "http://localhost:4173/",
-    "isRepresentativeRun": false,
-    "htmlPath": "C:\\Users\\HP\\Documents\\Desafio-FRont-end\\frontend-challenge\\reports\\lighthouse\\mobile\\-2026_12_11_03_35_43.report.html",
-    "jsonPath": "C:\\Users\\HP\\Documents\\Desafio-FRont-end\\frontend-challenge\\reports\\lighthouse\\mobile\\-2026_12_11_03_35_43.report.json",
+    "isRepresentativeRun": true,
+    "htmlPath": "C:\\Users\\HP\\Documents\\Desafio-FRont-end\\frontend-challenge\\reports\\lighthouse\\mobile\\-2026_12_14_02_17_56.report.html",
+    "jsonPath": "C:\\Users\\HP\\Documents\\Desafio-FRont-end\\frontend-challenge\\reports\\lighthouse\\mobile\\-2026_12_14_02_17_56.report.json",
     "summary": {
       "performance": 0.79,
       "accessibility": 0.97,
@@ -25,45 +61,9 @@
   },
   {
     "url": "http://localhost:4173/nfts/nft-001",
-    "isRepresentativeRun": false,
-    "htmlPath": "C:\\Users\\HP\\Documents\\Desafio-FRont-end\\frontend-challenge\\reports\\lighthouse\\mobile\\nfts_nft_001-2026_12_11_03_36_41.report.html",
-    "jsonPath": "C:\\Users\\HP\\Documents\\Desafio-FRont-end\\frontend-challenge\\reports\\lighthouse\\mobile\\nfts_nft_001-2026_12_11_03_36_41.report.json",
-    "summary": {
-      "performance": 0.79,
-      "accessibility": 0.96,
-      "best-practices": 0.96,
-      "seo": 0.92
-    }
-  },
-  {
-    "url": "http://localhost:4173/nfts/nft-001",
-    "isRepresentativeRun": false,
-    "htmlPath": "C:\\Users\\HP\\Documents\\Desafio-FRont-end\\frontend-challenge\\reports\\lighthouse\\mobile\\nfts_nft_001-2026_12_11_03_36_58.report.html",
-    "jsonPath": "C:\\Users\\HP\\Documents\\Desafio-FRont-end\\frontend-challenge\\reports\\lighthouse\\mobile\\nfts_nft_001-2026_12_11_03_36_58.report.json",
-    "summary": {
-      "performance": 0.78,
-      "accessibility": 0.96,
-      "best-practices": 0.96,
-      "seo": 0.92
-    }
-  },
-  {
-    "url": "http://localhost:4173/",
     "isRepresentativeRun": true,
-    "htmlPath": "C:\\Users\\HP\\Documents\\Desafio-FRont-end\\frontend-challenge\\reports\\lighthouse\\mobile\\-2026_12_11_03_36_04.report.html",
-    "jsonPath": "C:\\Users\\HP\\Documents\\Desafio-FRont-end\\frontend-challenge\\reports\\lighthouse\\mobile\\-2026_12_11_03_36_04.report.json",
-    "summary": {
-      "performance": 0.78,
-      "accessibility": 0.97,
-      "best-practices": 0.96,
-      "seo": 0.92
-    }
-  },
-  {
-    "url": "http://localhost:4173/nfts/nft-001",
-    "isRepresentativeRun": true,
-    "htmlPath": "C:\\Users\\HP\\Documents\\Desafio-FRont-end\\frontend-challenge\\reports\\lighthouse\\mobile\\nfts_nft_001-2026_12_11_03_36_24.report.html",
-    "jsonPath": "C:\\Users\\HP\\Documents\\Desafio-FRont-end\\frontend-challenge\\reports\\lighthouse\\mobile\\nfts_nft_001-2026_12_11_03_36_24.report.json",
+    "htmlPath": "C:\\Users\\HP\\Documents\\Desafio-FRont-end\\frontend-challenge\\reports\\lighthouse\\mobile\\nfts_nft_001-2026_12_14_02_18_31.report.html",
+    "jsonPath": "C:\\Users\\HP\\Documents\\Desafio-FRont-end\\frontend-challenge\\reports\\lighthouse\\mobile\\nfts_nft_001-2026_12_14_02_18_31.report.json",
     "summary": {
       "performance": 0.79,
       "accessibility": 0.96,

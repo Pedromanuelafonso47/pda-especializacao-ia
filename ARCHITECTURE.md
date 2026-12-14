@@ -87,16 +87,16 @@ Auditoria atual (Lighthouse 12.6.1, 3 execuções por página e perfil, mediana)
 
 | Perfil  | Página          | Perf | A11y |  BP | SEO |    LCP |   CLS |    TBT |
 | ------- | --------------- | ---: | ---: | --: | --: | -----: | ----: | -----: |
-| mobile  | `/`             |   78 |   97 |  96 |  92 | 3,78 s | 0,002 | 315 ms |
-| mobile  | `/nfts/nft-001` |   79 |   96 |  96 |  92 | 4,00 s | 0,003 | 269 ms |
-| desktop | `/`             |   97 |   97 |  96 |  92 | 1,20 s | 0,001 |  18 ms |
-| desktop | `/nfts/nft-001` |   99 |   96 |  96 |  92 | 0,88 s | 0,002 |  10 ms |
+| mobile  | `/`             |   80 |   97 |  96 |  92 | 3,89 s | 0,002 | 229 ms |
+| mobile  | `/nfts/nft-001` |   79 |   96 |  96 |  92 | 4,02 s | 0,003 | 253 ms |
+| desktop | `/`             |   94 |   97 |  96 |  92 | 1,41 s | 0,001 |   9 ms |
+| desktop | `/nfts/nft-001` |   99 |   96 |  96 |  92 | 0,91 s | 0,002 |   2 ms |
 
-**Status frente às metas:** desktop cumpre todas; mobile **não** cumpre Performance (78–79 contra 90). Accessibility, Best Practices e SEO cumprem nos quatro casos. A linha de base do scaffold dava 89 no mobile; a queda acompanha o crescimento dos chunks (o chunk de render passou de ~284 KB sem gzip) e precisa ser investigada antes de declarar a meta atingida.
+**Status frente às metas:** desktop cumpre todas as metas (home 94, detalhe 99). Mobile **não** cumpre Performance (79–80 contra 90). O shell estático da home (opção escolhida: "shell só na home") subiu o mobile de 78 para 80, mas o LCP continua sendo o `<h1>` que o React renderiza depois que o worker do MSW inicia, então o ganho é pequeno. Para passar de 90 no mobile é preciso a opção (b): mudar a ordem de boot para renderizar antes do MSW, o que exige um ADR novo. Accessibility, Best Practices e SEO cumprem nos quatro casos. A linha de base do scaffold dava 89 no mobile; a queda acompanha o crescimento dos chunks (o chunk de render passou de ~284 KB sem gzip) e precisa ser investigada antes de declarar a meta atingida.
 
 **Causa do LCP mobile:** a cadeia é `main` → chunk do MSW (≈167 KB gzip) → registro e ativação do service worker → render → dados → imagem. O MSW precisa estar ativo antes da primeira requisição e faz parte da entrega auditada. Mitigações previstas para a fatia de UI:
 
-- shell estático e skeleton no `index.html`;
+- shell estático da home no `index.html` (feito; ganho pequeno, ver Status acima) e skeleton;
 - `preload` da imagem de destaque;
 - dividir o chunk do mock (zod/fixtures);
 - trocar SVGs placeholder pelos assets otimizados do Figma.
