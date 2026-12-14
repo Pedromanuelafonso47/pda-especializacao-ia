@@ -19,3 +19,8 @@ playwright/.cache
 .vscode/*
 !.vscode/extensions.json
 .idea
+
+# python cache and installed agent skill links
+__pycache__/
+*.pyc
+.agents/
