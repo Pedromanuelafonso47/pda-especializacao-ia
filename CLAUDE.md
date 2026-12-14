@@ -46,3 +46,11 @@ Marketplace de NFTs (React + TypeScript) com backend simulado em `src/mock-serve
 - Respostas e docs em português (pt-BR); código, identificadores e commits em inglês.
 - Commits: Conventional Commits (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`).
 - Formatação: Prettier (`pnpm format`).
+
+## Glossário do marketplace (semana 5)
+
+Termos do enunciado, para o TLC e o OpenSpec. Fonte completa: `GLOSSARIO.md`.
+
+- Catálogo (`src/modules/catalog/`): NFT, Edição, Consulta (busca, filtros, ordenação e página, na URL).
+- Compra (`src/modules/checkout/`): Pedido (pendente → confirmado ou recusado), Cotação, Cupom.
+- Palavra que muda de sentido: disponibilidade. No Catálogo informa a vitrine; na Compra é confirmada pelo servidor no instante de pagar.
