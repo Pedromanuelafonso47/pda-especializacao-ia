@@ -70,6 +70,17 @@ test.describe('checkout', () => {
     await expect(page.getByText('Your cart is empty.')).toBeVisible()
   })
 
+  test('a double tap on confirm creates one order only', async ({ page, mock }) => {
+    await mock.open('/login')
+    await signIn(page)
+    await addToCart(page)
+    await connectOnCheckout(page)
+
+    await page.getByRole('button', { name: CONFIRM }).dblclick()
+    await expect(page.getByText('Payment confirmed')).toBeVisible()
+    expect(await countOrders(page)).toBe(1)
+  })
+
   test('a pending order is recovered after a refresh, without creating another', async ({
     page,
     mock,
